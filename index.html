@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEPEX — Everything. Elevated.</title>
+<meta name="description" content="Shop HEPEX — Everything. Elevated. Contact storehepex@gmail.com for customer support.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#111;--muted:#777;--line:#e8e8e8;--paper:#fafafa}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+header{padding:22px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:3}
+.logo{font-size:25px;font-weight:900;letter-spacing:5px}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:18px;align-items:center}button,.btn{border:0;background:#111;color:white;padding:12px 17px;border-radius:2px;cursor:pointer;font-weight:650}
+button.secondary{background:#eee;color:#111}button:disabled{opacity:.5;cursor:wait}
+.hero{padding:70px 6%;background:#f5f5f3}.hero small{letter-spacing:3px;color:#666}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;max-width:760px;margin:18px 0}.hero p{color:#666}
+.wrap{padding:36px 6%}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
+input,textarea,select{font:inherit;padding:12px;border:1px solid #ddd;border-radius:2px;width:100%;background:#fff}
+.search{max-width:320px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{border:1px solid var(--line);padding:14px}.photo{height:170px;background:#f2f2f2;display:grid;place-items:center;font-size:42px;color:#aaa;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.card h3{font-size:16px;margin:14px 0 6px}.muted{color:var(--muted);font-size:13px}.price{font-weight:800;margin:12px 0}
+.card button{width:100%}.panel{border:1px solid var(--line);padding:20px;margin:20px 0;background:#fff}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cartline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+footer{padding:35px 6%;background:#111;color:#fff;margin-top:50px}.notice{padding:12px;background:#f4f4f4;margin:12px 0;font-size:13px}.admin{background:#fafafa}.status{font-size:12px;padding:5px 8px;background:#eee}
+@media(max-width:600px){header{padding:16px 5%}.tag{display:none}.formgrid{grid-template-columns:1fr}.hero{padding:48px 6%}nav{gap:8px}nav button{padding:10px}}
+</style>
+<style>
+:root{--ink:#101010;--muted:#777;--line:#e7e7e7;--paper:#f5f5f2;--soft:#ededeb}
+html{scroll-behavior:smooth}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.01em}
+.topline{background:#111;color:#fff;text-align:center;padding:9px 12px;font-size:10px;letter-spacing:2.4px;text-transform:uppercase}
+header{padding:17px 6%;box-shadow:0 4px 20px #00000008;gap:20px}.logo{font-size:27px;letter-spacing:6px}.tag{letter-spacing:2.5px;font-size:9px}nav button{border-radius:999px;padding:11px 18px}nav button.secondary{background:#f0f0ee}
+.hero{position:relative;overflow:hidden;min-height:430px;padding:72px 7%;background:#f0f0ed;display:flex;align-items:center}.hero:after{content:"H";position:absolute;right:9%;top:50%;transform:translateY(-53%);font-size:clamp(240px,38vw,510px);line-height:.8;font-weight:950;letter-spacing:-.12em;color:#e3e3df;pointer-events:none}.hero-copy{position:relative;z-index:1;max-width:690px}.hero small{font-size:10px;letter-spacing:4px;font-weight:750;color:#555}.hero h1{font-size:clamp(48px,8vw,94px);letter-spacing:-.075em;line-height:.88;max-width:720px;margin:22px 0}.hero p{font-size:15px;color:#555;max-width:390px;line-height:1.7}.hero .hero-cta{display:inline-flex;margin-top:20px;padding:14px 24px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:12px;font-weight:750;letter-spacing:1px}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}.trust-strip div{text-align:center;padding:17px 8px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750}.trust-strip div+div{border-left:1px solid var(--line)}
+.wrap{padding:55px 6%}.section-kicker{font-size:10px;letter-spacing:3px;color:#777;font-weight:800;text-transform:uppercase}.bar{align-items:end;margin-bottom:20px}.bar h2{font-size:clamp(26px,4vw,38px);letter-spacing:-1.8px;margin:7px 0!important}.search{border-radius:999px;padding:14px 18px;background:#f8f8f6;max-width:340px}.category-row{display:flex;gap:9px;overflow-x:auto;padding:4px 0 22px;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}.category-chip{flex:0 0 auto;border:1px solid #ddd;background:#fff;color:#111;border-radius:999px;padding:10px 17px;font-size:11px;font-weight:700}.category-chip.active,.category-chip:hover{background:#111;color:#fff;border-color:#111}
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{padding:10px 10px 15px;border:1px solid #ededeb;border-radius:13px;transition:transform .22s,box-shadow .22s;background:#fff}.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #0000000c}.photo{height:220px;border-radius:8px;background:linear-gradient(145deg,#f4f4f1,#e9e9e5);font-size:27px;font-weight:900;letter-spacing:4px;color:#c0c0ba}.photo img{transition:transform .35s}.card:hover .photo img{transform:scale(1.04)}.card h3{font-size:15px;letter-spacing:-.3px;margin:15px 4px 5px}.card .muted,.card .price{margin-left:4px;margin-right:4px}.card .price{font-size:17px}.card button{border-radius:999px;padding:12px;margin-top:4px}.panel{border-radius:14px;padding:22px;box-shadow:0 10px 30px #00000008}.panel input,.panel textarea,.panel select{border-radius:8px}.panel button{border-radius:999px}.notice{border-radius:8px}.status{border-radius:999px}footer{padding:48px 6%;margin-top:55px}footer .logo{font-size:28px}
+@media(max-width:650px){header{padding:14px 5%}.logo{font-size:22px}.hero{min-height:390px;padding:54px 6%}.hero:after{right:-5%;font-size:260px;top:60%;opacity:.75}.hero h1{font-size:55px}.wrap{padding:38px 5%}.trust-strip div{font-size:8px;letter-spacing:1px;padding:14px 4px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.card{padding:8px;border-radius:10px}.card h3{font-size:13px}.card button{font-size:11px;padding:11px 8px}.bar{align-items:stretch}.search{max-width:none}}
+</style>
+</head>
+<body>
+<div class="topline">CURATED FINDS · EVERYDAY VALUE · HEPEX</div><header><div><div class="logo">HEPEX</div><div class="tag">EVERYTHING. ELEVATED.</div></div><nav><button class="secondary" onclick="showCart()">Cart <span id="cartCount">0</span></button><button onclick="toggleAdmin()">Admin</button></nav></header>
+<section class="hero"><div class="hero-copy"><small>THE EVERYDAY, UPGRADED</small><h1>Find your<br>next favourite.</h1><p>Fresh finds across fashion, tech, home and more. A little something for every part of your day.</p><a class="hero-cta" href="#shop">EXPLORE THE COLLECTION&nbsp; ↗</a></div></section><div class="trust-strip"><div>✦ Curated collections</div><div>↗ Easy ordering</div><div>◈ COD available</div></div>
+<main class="wrap" id="shop">
+<div class="bar"><div><div class="section-kicker">THE HEPEX EDIT</div><h2>Shop the collection</h2><div class="muted" id="loadState">Loading products…</div></div><input class="search" id="search" placeholder="Search products…" oninput="renderProducts()"></div>
+<div class="category-row" id="categoryFilters"><button class="category-chip active" data-category="all" onclick="setCategory('all')">All finds</button><button class="category-chip" data-category="Fashion" onclick="setCategory('Fashion')">Fashion</button><button class="category-chip" data-category="Electronics" onclick="setCategory('Electronics')">Electronics</button><button class="category-chip" data-category="Home" onclick="setCategory('Home')">Home & Living</button><button class="category-chip" data-category="Beauty" onclick="setCategory('Beauty')">Beauty</button><button class="category-chip" data-category="Accessories" onclick="setCategory('Accessories')">Accessories</button></div>
+<div class="grid" id="products"></div>
+<section id="cartPanel" class="panel hidden"><div class="row" style="justify-content:space-between"><h2>Your cart</h2><button class="secondary" onclick="hideCart()">Close</button></div><div id="cartItems"></div><h3 id="cartTotal"></h3>
+<h3>Delivery details</h3><form id="checkoutForm" class="formgrid">
+<input required name="customer_name" placeholder="Full name"><input required name="phone" placeholder="Mobile number" inputmode="tel">
+<textarea required class="full" name="address" placeholder="Full delivery address"></textarea>
+<select name="payment_method" class="full"><option value="COD">Cash on Delivery (COD)</option><option value="UPI">UPI (manual payment)</option></select>
+<div class="full notice">UPI orders are not auto-verified. If you choose UPI, pay only after confirming the merchant UPI details with HEPEX. Your order will remain pending until payment is checked.</div>
+<button class="full" id="placeOrder">Place order</button></form><p id="checkoutMsg" class="muted"></p></section>
+
+<section id="adminPanel" class="panel admin hidden"><div class="row" style="justify-content:space-between"><h2>HEPEX Admin</h2><button class="secondary" onclick="toggleAdmin()">Close</button></div>
+<div id="loginBox"><p class="muted">Sign in with the admin account created in Supabase Authentication.</p><form id="loginForm" class="formgrid"><input required type="email" name="email" placeholder="Admin email"><input required type="password" name="password" placeholder="Password"><button class="full">Sign in</button></form><p id="loginMsg" class="muted"></p></div>
+<div id="adminTools" class="hidden">
+<div class="row" style="justify-content:space-between"><p id="adminWelcome">Signed in</p><button class="secondary" onclick="logout()">Sign out</button></div>
+<h3>Add product</h3><form id="productForm" class="formgrid">
+<input required name="name" placeholder="Product name"><input required name="price" type="number" min="1" step="0.01" placeholder="Price (₹)">
+<input name="category" placeholder="Category"><input name="image_url" placeholder="Image URL (optional)">
+<textarea class="full" name="description" placeholder="Description"></textarea><button class="full">Save product</button></form><p id="productMsg" class="muted"></p>
+<section id="editProductPanel" class="panel hidden"><h3>Edit product</h3><form id="editProductForm" class="formgrid">
+<input type="hidden" name="id"><input required name="name" placeholder="Product name"><input required name="price" type="number" min="1" step="0.01" placeholder="Price (₹)">
+<input name="category" placeholder="Category"><input name="image_url" placeholder="Image URL (optional)">
+<textarea class="full" name="description" placeholder="Description"></textarea><button class="full">Save changes</button><button type="button" class="full secondary" onclick="cancelEditProduct()">Cancel</button></form><p id="editProductMsg" class="muted"></p></section>
+<h3>Products</h3><div id="adminProducts"></div><h3>Customer orders</h3><button class="secondary" onclick="loadOrders()">Refresh orders</button><div id="orders"></div>
+</div></section>
+</main><footer><div class="logo">HEPEX</div><p>Everything. Elevated.</p><p style="max-width:360px;color:#bbb;line-height:1.7">Discover considered picks for your everyday — from personal style to home essentials.</p><small>Independent online store · Customer support: <a href="mailto:storehepex@gmail.com" style="color:#fff;text-decoration:underline">storehepex@gmail.com</a></small></footer>
+<script>
+const SUPABASE_URL = "https://ugqayxhbpezzbhrhaony.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Q8usL6FfB3KTcuIbfGDEbw_LXeZlcuq";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let products=[], cart=[], activeCategory="all";
+const money = n => "₹" + Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
+ if(error){document.getElementById("loadState").textContent="Could not load products. Run the setup SQL first.";console.error(error);return}
+ products=data||[];document.getElementById("loadState").textContent=products.length+" products";renderProducts();
+}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>(p.name+" "+(p.category||"")).toLowerCase().includes(q) && (activeCategory==="all" || (p.category||"").toLowerCase().includes(activeCategory.toLowerCase())));
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.parentElement.textContent='HEPEX'">`:"HEPEX"}</div><h3>${esc(p.name)}</h3><div class="muted">${esc(p.category||"")}</div><p class="muted">${esc(p.description||"")}</p><div class="price">${money(p.price)}</div><button onclick="addToCart('${p.id}')">Add to cart</button></article>`).join(""):'<p class="muted">No products found yet. Admin can add products after signing in.</p>';
+}
+function setCategory(category){activeCategory=category;document.querySelectorAll('.category-chip').forEach(b=>b.classList.toggle('active',b.dataset.category===category));renderProducts()}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span>${esc(x.name)} × ${x.qty}</span><span>${money(x.price*x.qty)} <button class="secondary" onclick="removeItem('${x.id}')">−</button></span></div>`).join(""):"Your cart is empty.";document.getElementById("cartTotal").textContent="Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function showCart(){document.getElementById("cartPanel").classList.remove("hidden");document.getElementById("cartPanel").scrollIntoView({behavior:"smooth"})}
+function hideCart(){document.getElementById("cartPanel").classList.add("hidden")}
+document.getElementById("checkoutForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!cart.length){alert("Your cart is empty.");return}
+ const f=new FormData(e.target), btn=document.getElementById("placeOrder");btn.disabled=true;btn.textContent="Submitting…";
+ const items=cart.map(x=>({product_id:x.id,name:x.name,unit_price:Number(x.price),quantity:x.qty}));
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const {error}=await db.from("orders").insert({customer_name:f.get("customer_name"),phone:f.get("phone"),address:f.get("address"),payment_method:f.get("payment_method"),items,total});
+ btn.disabled=false;btn.textContent="Place order";
+ const msg=document.getElementById("checkoutMsg");
+ if(error){msg.textContent="Order could not be placed: "+error.message;return}
+ msg.textContent="Thank you! Your order was submitted. HEPEX will contact you to confirm delivery and payment.";
+ cart=[];updateCart();e.target.reset();
+});
+function toggleAdmin(){document.getElementById("adminPanel").classList.toggle("hidden");document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"})}
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});document.getElementById("loginMsg").textContent=error?error.message:"";if(!error)await checkAdmin()});
+async function checkAdmin(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){document.getElementById("loginBox").classList.remove("hidden");document.getElementById("adminTools").classList.add("hidden");return}
+ const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error||!data){await db.auth.signOut();document.getElementById("loginMsg").textContent="This account is not approved as a HEPEX admin.";return}
+ document.getElementById("loginBox").classList.add("hidden");document.getElementById("adminTools").classList.remove("hidden");document.getElementById("adminWelcome").textContent="Signed in: "+user.email;await loadAdminProducts();await loadOrders();
+}
+async function logout(){await db.auth.signOut();checkAdmin()}
+document.getElementById("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const {error}=await db.from("products").insert({name:f.get("name"),price:Number(f.get("price")),category:f.get("category"),image_url:f.get("image_url"),description:f.get("description")});
+ document.getElementById("productMsg").textContent=error?error.message:"Product added.";if(!error){e.target.reset();await loadProducts();await loadAdminProducts()}
+});
+async function loadAdminProducts(){const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});const box=document.getElementById("adminProducts");if(error){box.textContent=error.message;return}adminProductCache=data||[];box.innerHTML=(data||[]).map(p=>`<div class="cartline"><span>${esc(p.name)} — ${money(p.price)} <span class="status">${p.active?"Active":"Hidden"}</span></span><span><button class="secondary" onclick="editProduct('${p.id}')">Edit</button> <button class="secondary" onclick="toggleProduct('${p.id}',${!p.active})">${p.active?"Hide":"Show"}</button> <button onclick="deleteProduct('${p.id}')">Delete</button></span></div>`).join("")||"No products yet."}
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id) || adminProductCache.find(x=>x.id===id);
+ if(!p){alert("Product details could not be loaded. Refresh and try again.");return}
+ const form=document.getElementById("editProductForm");
+ form.elements.id.value=p.id;form.elements.name.value=p.name||"";form.elements.price.value=p.price||"";form.elements.category.value=p.category||"";form.elements.image_url.value=p.image_url||"";form.elements.description.value=p.description||"";
+ document.getElementById("editProductMsg").textContent="";document.getElementById("editProductPanel").classList.remove("hidden");document.getElementById("editProductPanel").scrollIntoView({behavior:"smooth"});
+}
+function cancelEditProduct(){document.getElementById("editProductPanel").classList.add("hidden");document.getElementById("editProductForm").reset()}
+let adminProductCache=[];
+document.getElementById("editProductForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target),id=f.get("id"),btn=e.submitter;btn.disabled=true;btn.textContent="Saving…";
+ const {error}=await db.from("products").update({name:f.get("name"),price:Number(f.get("price")),category:f.get("category"),image_url:f.get("image_url"),description:f.get("description")}).eq("id",id);
+ btn.disabled=false;btn.textContent="Save changes";document.getElementById("editProductMsg").textContent=error?error.message:"Product updated successfully.";
+ if(!error){cancelEditProduct();await loadProducts();await loadAdminProducts()}
+});
+
+async function toggleProduct(id,active){const {error}=await db.from("products").update({active}).eq("id",id);if(error)alert(error.message);await loadProducts();await loadAdminProducts()}
+async function deleteProduct(id){if(!confirm("Delete this product?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)alert(error.message);await loadProducts();await loadAdminProducts()}
+async function loadOrders(){const box=document.getElementById("orders");box.textContent="Loading…";const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});if(error){box.textContent=error.message;return}box.innerHTML=(data||[]).map(o=>`<div class="panel"><div class="row" style="justify-content:space-between"><b>${esc(o.customer_name)} · ${money(o.total)}</b><span class="status">${esc(o.status)}</span></div><p class="muted">${esc(o.phone)} · ${esc(o.payment_method)} · ${new Date(o.created_at).toLocaleString()}</p><p>${esc(o.address)}</p><p class="muted">${(o.items||[]).map(i=>esc(i.name)+" × "+i.quantity).join(", ")}</p><div class="row"><select id="st-${o.id}" style="max-width:220px"><option ${o.status==="pending"?"selected":""}>pending</option><option ${o.status==="confirmed"?"selected":""}>confirmed</option><option ${o.status==="shipped"?"selected":""}>shipped</option><option ${o.status==="delivered"?"selected":""}>delivered</option><option ${o.status==="cancelled"?"selected":""}>cancelled</option></select><button onclick="setStatus('${o.id}')">Update status</button></div></div>`).join("")||"No orders yet."}
+async function setStatus(id){const status=document.getElementById("st-"+id).value;const {error}=await db.from("orders").update({status}).eq("id",id);if(error)alert(error.message);else await loadOrders()}
+db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));
+loadProducts();checkAdmin();
+</script></body></html>
