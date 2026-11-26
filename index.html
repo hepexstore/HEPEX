@@ -131,10 +131,299 @@ document.getElementById("editProductForm").addEventListener("submit",async e=>{
  if(!error){cancelEditProduct();await loadProducts();await loadAdminProducts()}
 });
 
-async function toggleProduct(id,active){const {error}=await db.from("products").update({active}).eq("id",id);if(error)alert(error.message);await loadProducts();await loadAdminProducts()}
-async function deleteProduct(id){if(!confirm("Delete this product?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)alert(error.message);await loadProducts();await loadAdminProducts()}
-async function loadOrders(){const box=document.getElementById("orders");box.textContent="Loading…";const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});if(error){box.textContent=error.message;return}box.innerHTML=(data||[]).map(o=>`<div class="panel"><div class="row" style="justify-content:space-between"><b>${esc(o.customer_name)} · ${money(o.total)}</b><span class="status">${esc(o.status)}</span></div><p class="muted">${esc(o.phone)} · ${esc(o.payment_method)} · ${new Date(o.created_at).toLocaleString()}</p><p>${esc(o.address)}</p><p class="muted">${(o.items||[]).map(i=>esc(i.name)+" × "+i.quantity).join(", ")}</p><div class="row"><select id="st-${o.id}" style="max-width:220px"><option ${o.status==="pending"?"selected":""}>pending</option><option ${o.status==="confirmed"?"selected":""}>confirmed</option><option ${o.status==="shipped"?"selected":""}>shipped</option><option ${o.status==="delivered"?"selected":""}>delivered</option><option ${o.status==="cancelled"?"selected":""}>cancelled</option></select><button onclick="setStatus('${o.id}')">Update status</button></div></div>`).join("")||"No orders yet."}
-async function setStatus(id){const status=document.getElementById("st-"+id).value;const {error}=await db.from("orders").update({status}).eq("id",id);if(error)alert(error.message);else await loadOrders()}
-db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));
-loadProducts();checkAdmin();
-</script></body></html>
+async function toggleProduct(id,active){const {error}=await db.from("products").update({active}).eq("id",id);if(error)alert(error.message);await loadProd5%;min-height:410px;background:#111;color:whi
+
+te;display:flex;align-items:center;padding:7%
+
+;position:relative;overflow:hidden}
+
+.hero:after{content:"H";position:absolute; rig
+
+ht:6%;font-size:340px;font-weight:900;color:#
+
+202020}
+
+.hero-content{position:relative; z-index: 1;max -width:470px}
+
+.eyebrow{font-size:10px;letter-spacing:4px;co
+
+lor:#aaa;margin-bottom:22px}
+
+.hero
+
+h1{font-size:clamp(45px,7vw,78px);line-height
+
+:.98;letter-spacing:-3px;margin-bottom:20px} hero
+
+p{font-size:14px;color:#ccc;line-height:1.8;m argin-bottom: 28px}
+
+.btn{display:inline-block; background:white;co lor:#111;padding:15px
+
+26px; font-size:10px;font-weight:bold;letter-s pacing: 2px}
+
+.section{padding:55px 6%}
+
+.heading{display:flex;justify-content:space-b
+
+etween;align-items:end;margin-bottom: 28px;gap
+
+: 15px}
+
+.heading
+
+h2{font-size: 26px; letter-spacing:1px}
+
+.heading
+
+p{font-size:12px;color:#888;margin-top:8px}
+
+.categories{display:grid;grid-template-column
+
+s:repeat(6,1fr);gap:12px}
+
+.cat{background:#f3f3f3; text-align:center;pad ding:26px 8px}
+
+.cat:hover{background:#111;color:white}
+
+.cat .symbol{font-size:28px;margin-bottom:12p
+
+.cat h3{font-size: 10px;letter-spacing:1px} .promo{margin:0 6%
+
+30px; background:#eee; padding:35px6%;display:flex;justify-content:space-between
+
+;align-items:center;gap:20px}
+
+.promo h2{font-size:clamp(22px,4vw,38px)}
+
+.promo
+
+p{font-size:12px; color:#777;margin-top:9px} promo
+
+a{background: #111; color: white; padding: 15px 23px; font-size: 10px}
+
+.products{display:grid;grid-template-columns: repeat(4,minmax(0,1fr));gap:22px}
+
+.product-img{height:240px; background:#f3f3f3; overflow:hidden}
+
+.product-img
+
+img{width:100%; height:100%;object-fit:cover}
+
+.product-info{padding:14px 2px}
+
+.product-info
+
+small{color:#888;font-size:10px}
+
+.product-info h3{font-size:13px;margin:8px 0}
+
+.price{font-size:13px;font-weight:bold}
+
+.add{width:100%; margin-top: 12px; background:wh
+
+ite; border: 1px solid
+
+#111;padding:11px; font-size:10px;font-weight: bold}
+
+add: hover{background:#111; color:white}
+
+</style>
+
+</head>
+             
+<body>
+<div class="announcement">WELCOME TO HEPEX — EVERYTHING. ELEVATED.</div>
+
+<header>
+<div class="logo">HEPEX<span>.</span></div>
+<div class="search">
+<input id="search" placeholder="Search products..." oninput="showProducts()">
+<button onclick="showProducts()">⌕</button>
+</div>
+<div class="actions">
+<button onclick="openCart()">BAG <span id="count">0</span></button>
+</div>
+</header>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#categories">CATEGORIES</a>
+<a href="#products">SHOP ALL</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">DISCOVER THE NEW STANDARD</div>
+<h1>EVERYTHING.<br>ELEVATED.</h1>
+<p>Discover your style. Explore everyday essentials, modern fashion and lifestyle favourites — all in one place.</p>
+<a class="btn" href="#products">EXPLORE COLLECTION</a>
+</div>
+</section>
+
+<section class="section" id="categories">
+<div class="heading">
+<div>
+<h2>SHOP BY CATEGORY</h2>
+<p>Find something made for your everyday life.</p>
+</div>
+</div>
+<div class="categories">
+<a class="cat" href="#products"><div class="symbol">⌚</div><h3>WATCHES</h3></a>
+<a class="cat" href="#products"><div class="symbol">👕</div><h3>FASHION</h3></a>
+<a class="cat" href="#products"><div class="symbol">🎧</div><h3>ELECTRONICS</h3></a>
+<a class="cat" href="#products"><div class="symbol">👜</div><h3>ACCESSORIES</h3></a>
+<a class="cat" href="#products"><div class="symbol">🏠</div><h3>HOME</h3></a>
+<a class="cat" href="#products"><div class="symbol">✨</div><h3>BEAUTY</h3></a>
+</div>
+</section>
+
+<section class="promo">
+<div>
+<h2>STYLE MEETS SIMPLICITY.</h2>
+<p>Explore the HEPEX collection.</p>
+</div>
+<a href="#products">SHOP NOW →</a>
+</section>
+
+<section class="section" id="products">
+<div class="heading">
+<div>
+<h2>FEATURED COLLECTION</h2>
+<p>Explore our selected favourites.</p>
+</div>
+</div>
+<div class="products" id="productGrid"></div>
+</section>
+
+<section class="features" id="about">
+<div><div>✦</div><h3>CURATED COLLECTION</h3><p>Products for everyday living.</p></div>
+<div><div>◇</div><h3>SHOP WITH EASE</h3><p>A simple shopping experience.</p></div>
+<div><div>♡</div><h3>MADE FOR YOU</h3><p>Discover your next favourite.</p></div>
+</section>
+
+<section class="newsletter">
+<h2>STAY IN THE LOOP.</h2>
+<p>Get updates about new arrivals and collections.</p>
+<form onsubmit="event.preventDefault();alert('Thanks for subscribing!')">
+<input type="email" placeholder="Enter your email" required>
+<button type="submit">SUBSCRIBE</button>
+</form>
+</section>
+
+<footer id="contact">
+<div class="footer-grid">
+<div><h3>HEPEX.</h3><p>Everything. Elevated.</p><p>Your everyday destination for fashion, lifestyle and more.</p></div>
+<div><h4>EXPLORE</h4><a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Shop all</a></div>
+<div><h4>CONTACT</h4><p>storehepex@gmail.com</p><p>India</p></div>
+</div>
+<div class="copyright">© 2026 HEPEX. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()">
+<div class="cart">
+<div class="cart-head"><h2>YOUR BAG</h2><button onclick="closeCart()">×</button></div>
+<div id="cartItems">Your bag is empty.</div>
+<div class="cart-total"><span>Total</span><span id="total">₹0</span></div>
+<button class="checkout" onclick="alert('Please contact storehepex@gmail.com to place an order.')">CONTACT TO ORDER</button>
+</div>
+</div>
+
+<style>
+@media(max-width:750px){
+header{padding:15px 4%;flex-wrap:wrap}
+.logo{font-size:24px}
+.search{order:3;width:100%;max-width:none}
+nav{gap:15px;padding:14px 8px}
+nav a{font-size:10px}
+.hero{margin:14px 3%;min-height:350px;padding:8% 7%}
+.hero:after{font-size:220px;right:-5%}
+.categories{grid-template-columns:repeat(3,1fr)}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product-img{height:190px}
+.section{padding:40px 4%}
+.promo{margin:0 4% 20px;padding:25px 5%}
+.features{padding:28px 4%;gap:10px}
+.features h3{font-size:10px}
+.features p{font-size:10px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:400px){
+.products{gap:10px}
+.product-img{height:155px}
+.cat{padding:20px 5px}
+.cat h3{font-size:9px}
+}
+</style>
+
+<script>
+const products=[
+{name:"Classic Wrist Watch",category:"WATCHES",price:799,tag:"POPULAR",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{name:"Premium Sneakers",category:"FASHION",price:1299,tag:"NEW",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{name:"Wireless Headphones",category:"ELECTRONICS",price:1499,tag:"TRENDING",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{name:"Everyday Backpack",category:"ACCESSORIES",price:999,tag:"POPULAR",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+{name:"Modern Sunglasses",category:"ACCESSORIES",price:599,tag:"NEW",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"},
+{name:"Minimal Desk Lamp",category:"HOME",price:899,tag:"FEATURED",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"},
+{name:"Fashion T-Shirt",category:"FASHION",price:499,tag:"POPULAR",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+{name:"Beauty Essentials",category:"BEAUTY",price:699,tag:"NEW",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"}
+];
+
+let cart=[];
+
+function showProducts(){
+const query=document.getElementById("search").value.toLowerCase();
+const grid=document.getElementById("productGrid");
+const filtered=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(query));
+grid.innerHTML=filtered.length?filtered.map((p,i)=>`
+<div class="product">
+<div class="product-img">
+<span class="tag">${p.tag}</span>
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+</div>
+<div class="product-info">
+<small>${p.category}</small>
+<h3>${p.name}</h3>
+<div class="price">₹${p.price}</div>
+<button class="add" onclick="addToCart('${p.name}')">ADD TO BAG +</button>
+</div>
+</div>`).join(""):'<p class="empty">No products found.</p>';
+}
+
+function addToCart(name){
+const item=cart.find(p=>p.name===name);
+if(item)item.quantity++;
+else cart.push({...products.find(p=>p.name===name),quantity:1});
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.quantity,0);
+document.getElementById("total").textContent="₹"+cart.reduce((s,p)=>s+p.price*p.quantity,0);
+document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
+<div class="cart-item">
+<div><strong>${p.name}</strong><p>₹${p.price} × ${p.quantity}</p></div>
+<button onclick="removeItem(${i})">REMOVE</button>
+</div>`).join(""):"Your bag is empty.";
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function openCart(){
+document.getElementById("cartPanel").classList.add("open");
+}
+
+function closeCart(){
+document.getElementById("cartPanel").classList.remove("open");
+}
+
+showProducts();
+</script>
+</body>
+</html>
+
+             
